@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tarjeta de Aniversario</title>
+    <meta name="description" content="Tarjeta de aniversario con animación de sobre y video sorpresa." />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>Feliz Primer Aniversario Amor</h1>
+        <p class="subtitle">Tengo algo especial para ti...espero te guste</p>
+      </header>
+
+      <section class="scene" aria-label="Carta animada">
+        <button id="envelopeBtn" class="envelope" aria-label="Abrir carta de amor">
+          <div class="envelope__shadow"></div>
+          <div class="envelope__pocket"></div>
+          <div class="envelope__letter">
+            <p class="letter__to"></p>
+            <p class="letter__msg"></p>
+            <div class="letter__heart" aria-hidden="true">❤️</div>
+          </div>
+          <div class="envelope__flap"></div>
+        </button>
+        <p class="hint">Toca o haz clic en el sobre</p>
+
+        <div class="hearts" aria-hidden="true">
+          <span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+          <span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <small>Hecho con amor para mi polola 💕</small>
+      </footer>
+    </main>
+
+    <!-- Overlay del video -->
+    <div id="videoOverlay" class="overlay hidden" aria-hidden="true">
+      <div class="overlay__backdrop"></div>
+      <div class="overlay__content" role="dialog" aria-modal="true" aria-label="Video sorpresa">
+        <button id="closeOverlay" class="overlay__close" aria-label="Cerrar video">×</button>
+
+        <div class="video-shell">
+          <!-- Reproductor MP4 nativo -->
+          <video
+            id="videoPlayer"
+            class="video-player"
+            preload="auto"
+            playsinline
+            controls
+          ></video>
+
+          <button id="bigPlay" class="big-play hidden" aria-label="Reproducir video">▶</button>
+
+          <div id="autoplayNote" class="note hidden">
+            Si no se escucha el audio, activa el sonido desde los controles del video.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
